@@ -47,3 +47,29 @@ document.getElementById('reset').addEventListener('click', () => {
 	renderScores();
 	restart();
 });
+
+
+function getWinLine() {
+	return WINS.find(([a, b, c]) => board[a] && board[a] === board[b] && board[a] === board[c]);
+}
+
+function endGame(line) {
+	gameOver = true;
+	cells.forEach(c => (c.disabled = true));
+	if (line) {
+		line.forEach(i => cells[i].classList.add('win'));
+		scores[board[line[0]]]++;
+		statusEl.textContent = `🎉 Player ${board[line[0]]} wins!`;
+	} else {
+		scores.draw++;
+		statusEl.textContent = "🤝 It's a draw!";
+	}
+	renderScores();
+}
+
+
+function renderScores() {
+	document.getElementById('score-x').textContent = scores.X;
+	document.getElementById('score-o').textContent = scores.O;
+	document.getElementById('score-draw').textContent = scores.draw;
+}
