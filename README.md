@@ -4,6 +4,8 @@ A simple tic-tac-toe game I made with plain HTML, CSS and JavaScript. No framewo
 
 **Play it here:** https://bisho-george.github.io/xo-game/
 
+![Screenshot of the game](screenshots/game.png)
+
 ## Running it locally
 
 Clone the repo and open `index.html` in your browser. That's it.
